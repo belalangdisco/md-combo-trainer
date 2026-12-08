@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* === Master Duel Inspired Animations === */
+
+@keyframes mdCardSlam {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1.25);
+    filter: brightness(2);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(2px) scale(0.96);
+    filter: brightness(1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes mdXyzOverlay {
+  0% {
+    opacity: 0;
+    transform: scale(1.45) rotate(-14deg);
+    filter: brightness(2.4) saturate(1.6);
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.95);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.95) rotate(2deg);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes mdLinkCircuit {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+    filter: brightness(2.2) hue-rotate(-10deg);
+    box-shadow: 0 0 26px rgba(56, 189, 248, 0.95);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes mdSynchroFlash {
+  0% {
+    opacity: 0;
+    transform: scale(1.35);
+    filter: brightness(2.8);
+    box-shadow: 0 0 30px rgba(52, 211, 153, 0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.97);
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes mdHandDraw {
+  0% {
+    opacity: 0;
+    transform: translateX(24px) translateY(-10px) scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes mdEffectRing {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes mdCutInBanner {
+  0% {
+    opacity: 0;
+    transform: translateX(-48px) skewX(-10deg) scale(0.9);
+  }
+  16% {
+    opacity: 1;
+    transform: translateX(0) skewX(-10deg) scale(1.03);
+  }
+  82% {
+    opacity: 1;
+    transform: translateX(0) skewX(-10deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(36px) skewX(-10deg) scale(0.96);
+  }
+}
+
+@keyframes mdSlashSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) skewX(-22deg);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(180%) skewX(-22deg);
+  }
+}
+
+@keyframes mdCardSet {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(1.18);
+    box-shadow: 0 0 22px rgba(34, 211, 238, 0.85);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+  }
+}
+
+@keyframes mdCardFlip {
+  0% {
+    transform: perspective(500px) rotateY(180deg) scale(1.12);
+    filter: brightness(1.8);
+    box-shadow: 0 0 26px rgba(251, 191, 36, 0.9);
+  }
+  55% {
+    transform: perspective(500px) rotateY(-12deg) scale(1.04);
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: perspective(500px) rotateY(0deg) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes mdChainSpin {
+  0% {
+    transform: rotate(0deg) scale(0.92);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(0.92);
+  }
+}
+
+@keyframes mdPromptBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes mdZonePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.75);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(168, 85, 247, 0);
+  }
+}
+
+.anim-card-slam {
+  animation: mdCardSlam 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-xyz-summon {
+  animation: mdXyzOverlay 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-link-summon {
+  animation: mdLinkCircuit 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-synchro-summon {
+  animation: mdSynchroFlash 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-hand-draw {
+  animation: mdHandDraw 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-effect-ring {
+  animation: mdEffectRing 950ms ease-out infinite;
+}
+
+.anim-cut-in {
+  animation: mdCutInBanner 1050ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-zone-pulse {
+  animation: mdZonePulse 650ms ease-out;
+}
+
+.anim-card-set {
+  animation: mdCardSet 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-card-flip {
+  animation: mdCardFlip 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-chain-spin {
+  animation: mdChainSpin 3.2s linear infinite;
+}
+
+.anim-slash-sweep {
+  animation: mdSlashSweep 620ms ease-out forwards;
+}
+
+.anim-prompt-bounce {
+  animation: mdPromptBounce 1.15s ease-in-out infinite;
+}
+
+/* 3D Master Duel Perspective Mat, Card Back & Boss Cut-in VFX */
+.md-perspective {
+  perspective: 680px;
+}
+
+.md-mat-3d {
+  transform: rotateX(15deg);
+  transform-style: preserve-3d;
+  background-color: #070d1d;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.16), rgba(7, 13, 29, 0.94) 68%),
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 18px 18px, 18px 18px;
+  box-shadow:
+    inset 0 0 28px rgba(14, 165, 233, 0.16),
+    0 12px 28px rgba(0, 0, 0, 0.65);
+}
+
+.md-card-back {
+  background-color: #3f2213;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, #090608 0%, #170e10 26%, #592e16 40%, #3d1e0f 65%, #1d100a 100%),
+    repeating-linear-gradient(45deg, rgba(245, 158, 11, 0.06) 0 2px, transparent 2px 6px);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(245, 158, 11, 0.45),
+    inset 0 0 10px rgba(0, 0, 0, 0.85);
+}
+
+.md-pile-stack {
+  box-shadow:
+    2px 2px 0 rgba(30, 41, 59, 0.95),
+    4px 4px 0 rgba(15, 23, 42, 0.95);
+}
+
+@keyframes mdBoardShake {
+  0%, 100% { transform: rotateX(15deg) translate(0, 0); }
+  20% { transform: rotateX(15deg) translate(-2px, 2px); }
+  45% { transform: rotateX(15deg) translate(2px, -1px); }
+  70% { transform: rotateX(15deg) translate(-1px, 1px); }
+}
+
+@keyframes mdVortexSpin {
+  0% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  35% { opacity: 0.9; transform: scale(1.1) rotate(140deg); }
+  100% { opacity: 0; transform: scale(1.6) rotate(320deg); }
+}
+
+@keyframes mdSynchroRing {
+  0% { opacity: 0; transform: scale(1.8); }
+  40% { opacity: 1; transform: scale(0.9); }
+  100% { opacity: 0; transform: scale(0.35); }
+}
+
+.anim-board-shake {
+  animation: mdBoardShake 380ms ease-out;
+}
+
+.anim-vortex {
+  animation: mdVortexSpin 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-synchro-ring {
+  animation: mdSynchroRing 750ms ease-out forwards;
+}
